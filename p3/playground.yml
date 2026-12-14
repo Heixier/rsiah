@@ -1,0 +1,26 @@
+---
+
+apiVersion: v1
+kind: Deployment
+metadata:
+  name: playground-deployment
+  labels:
+    apps.kubernetes.io/name: playground
+    apps.kubernetes.io/component: deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      apps.kubernetes.io/name: playground
+  template:
+    metadata:
+      name: playground-pod
+      labels:
+        apps.kubernetes.io/name: playground
+        apps.kubernetes.io/component: pod
+      containers:
+        - name: playground
+          image: wil42/playground:v1  # Change this between v1 and v2 for demo
+          ports:
+            - name: playground-port
+              port: 8888
