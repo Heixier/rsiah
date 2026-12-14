@@ -18,7 +18,7 @@ spec:
       name: playground-pod
       labels:
         app.kubernetes.io/name: playground
-        app.kuberntes.io/part-of: iot
+        app.kubernetes.io/part-of: iot
     spec:
       containers:
         - name: playground
