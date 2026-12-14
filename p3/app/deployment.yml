@@ -5,16 +5,20 @@ kind: Deployment
 metadata:
   name: playground-deployment
   namespace: dev
+  labels:
+    app.kubernetes.io/part-of: iot
 spec:
   replicas: 1
   selector:
     matchLabels:
       app.kubernetes.io/name: playground
+      app.kubernetes.io/part-of: iot
   template:
     metadata:
       name: playground-pod
       labels:
         app.kubernetes.io/name: playground
+        app.kuberntes.io/part-of: iot
     spec:
       containers:
         - name: playground

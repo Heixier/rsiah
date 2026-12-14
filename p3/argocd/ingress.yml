@@ -1,0 +1,21 @@
+---
+
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: argocd-ingress
+  labels:
+    app.kubernetes.io/part-of: iot
+  namespace: argocd
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: "argocd.com"
+      http:
+        paths:
+          path: "/"
+          pathType: Prefix
+          backend:
+            service:
+              name: argocd-server
+              port: 80

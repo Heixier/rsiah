@@ -6,7 +6,7 @@ metadata:
   name: playground-ingress
   namespace: dev
   labels:
-    app.kubernetes.io/part-of: "42"
+    app.kubernetes.io/part-of: iot
 spec:
   ingressClassName: traefik
   rules:
