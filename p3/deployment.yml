@@ -21,4 +21,4 @@ spec:
           image: wil42/playground:v1  # change between v1 and v2 as needed
           ports:
             - name: playground-port
-              containerPort: 80
+              containerPort: 8888
