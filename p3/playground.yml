@@ -1,12 +1,19 @@
 ---
 
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: dev
+  labels:
+    app.kubernetes.io/part-of: iot
+
+---
+
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: playground-deployment
-  labels:
-    app.kubernetes.io/name: playground
-    app.kubernetes.io/component: deployment
+  namespace: dev
 spec:
   replicas: 1
   selector:
@@ -17,10 +24,10 @@ spec:
       name: playground-pod
       labels:
         app.kubernetes.io/name: playground
-        app.kubernetes.io/component: pod
+    spec:
       containers:
         - name: playground
-          image: wil42/playground:v1  # Change this between v1 and v2 for demo
+          image: wil42/playground
           ports:
-            - containerPort: 8888
-              name: playground-port
+            - name: playground-port
+              containerPort: 80
