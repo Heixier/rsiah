@@ -1,0 +1,22 @@
+---
+
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: playground-ingress
+  namespace: dev
+  labels:
+    app.kubernetes.io/part-of: 42
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: "p3.com"
+      http:
+        paths:
+          - path: "/"
+            pathType: Prefix
+            backend:
+              service:
+                name: playground-service
+                port:
+                  name: pg-svc-port
