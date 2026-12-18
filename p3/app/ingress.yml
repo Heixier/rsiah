@@ -7,9 +7,6 @@ metadata:
   namespace: dev
   labels:
     app.kubernetes.io/part-of: iot
-  annotations:
-    traefik.ingress.kubernetes.io/router.entrypoints: websecure
-    traefik.ingress.kubernetes.io/router.tls: "true"
 spec:
   ingressClassName: traefik
   rules:
